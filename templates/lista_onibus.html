@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Ônibus - ES Turismo{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4><i class="fas fa-list"></i> Lista de Ônibus</h4>
+                <a href="{{ url_for('cadastro_onibus') }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Novo Ônibus
+                </a>
+            </div>
+            <div class="card-body">
+                <!-- Tabela -->
+                {% if onibus_lista %}
+                <div class="table-responsive">
+                    <table class="table table-hover" id="onibusTable">
+                        <thead>
+                            <tr>
+                                <th>Placa</th>
+                                <th>RENAVAM</th>
+                                <th>CRLV</th>
+                                <th>Seguro</th>
+                                <th>LIT</th>
+                                <th>TA-SP</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for onibus in onibus_lista %}
+                            <tr>
+                                <td><strong>{{ onibus.placa }}</strong></td>
+                                <td>{{ onibus.renavam }}</td>
+                                <td>
+                                    <span class="badge bg-{{ onibus.status_crlv.color }}">{{ onibus.status_crlv.text }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{{ onibus.status_seguro.color }}">{{ onibus.status_seguro.text }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{{ onibus.status_lit.color }}">{{ onibus.status_lit.text }}</span>
+                                </td>
+                                 <td>
+                                    <span class="badge bg-{{ onibus.status_ta_sp.color }}">{{ onibus.status_ta_sp.text }}</span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('onibus', id=onibus.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i> Ver Detalhes
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-bus-alt fa-3x text-muted mb-3"></i>
+                    <h5>Nenhum ônibus cadastrado</h5>
+                    <p class="text-muted">Comece cadastrando o primeiro veículo da sua frota.</p>
+                    <a href="{{ url_for('cadastro_onibus') }}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Cadastrar Ônibus
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

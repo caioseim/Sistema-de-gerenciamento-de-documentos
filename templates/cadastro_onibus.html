@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Ônibus - ES Turismo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-plus-circle"></i> Cadastro de Ônibus</h4>
+                <p class="mb-0">Preencha os dados e faça o upload dos documentos do veículo</p>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data" id="cadastroOnibusForm">
+                    <!-- Dados do Veículo -->
+                    <h5 class="mt-2 mb-3"><i class="fas fa-bus-alt"></i> Dados do Veículo</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="placa" class="form-label">Placa *</label>
+                                <input type="text" class="form-control" id="placa" name="placa" placeholder="ABC-1234" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="renavam" class="form-label">RENAVAM *</label>
+                                <input type="text" class="form-control" id="renavam" name="renavam" placeholder="00000000000" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documentos com Vencimento -->
+                    <h5 class="mt-4 mb-3"><i class="fas fa-calendar-alt"></i> Documentos com Vencimento (PDF ou Imagem)</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="crlv" class="form-label">CRLV *</label>
+                            <input type="file" class="form-control" id="crlv" name="crlv" accept=".pdf,image/*" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="validade_crlv" class="form-label">Vencimento do CRLV *</label>
+                            <input type="date" class="form-control" id="validade_crlv" name="validade_crlv" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="seguro" class="form-label">Seguro *</label>
+                            <input type="file" class="form-control" id="seguro" name="seguro" accept=".pdf,image/*" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="validade_seguro" class="form-label">Vencimento do Seguro *</label>
+                            <input type="date" class="form-control" id="validade_seguro" name="validade_seguro" required>
+                        </div>
+                    </div>
+                     <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="lit" class="form-label">LIT (Laudo de Inspeção Técnica) *</label>
+                            <input type="file" class="form-control" id="lit" name="lit" accept=".pdf,image/*" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="validade_lit" class="form-label">Vencimento do LIT *</label>
+                            <input type="date" class="form-control" id="validade_lit" name="validade_lit" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="ta_sp" class="form-label">TA-SP (Termo de Autorização - SPTRANS) *</label>
+                            <input type="file" class="form-control" id="ta_sp" name="ta_sp" accept=".pdf,image/*" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="validade_ta_sp" class="form-label">Vencimento do TA-SP *</label>
+                            <input type="date" class="form-control" id="validade_ta_sp" name="validade_ta_sp" required>
+                        </div>
+                    </div>
+
+                    <!-- Outros Documentos -->
+                    <h5 class="mt-4 mb-3"><i class="fas fa-file-upload"></i> Outros Documentos</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="mapa_poltrona" class="form-label">Mapa de Poltronas</label>
+                            <input type="file" class="form-control" id="mapa_poltrona" name="mapa_poltrona" accept=".pdf,image/*">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="book_fotos" class="form-label">Book de Fotos</label>
+                            <input type="file" class="form-control" id="book_fotos" name="book_fotos" accept="image/*" multiple>
+                            <div class="form-text">Você pode selecionar várias fotos.</div>
+                        </div>
+                    </div>
+
+                    <!-- Botões -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Cadastrar Ônibus
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
